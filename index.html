@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FitLife – Fitness Blog</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #b1d7c4;
+      --surface: #f8f9fb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #7eba7e; /* emerald */
+      --primary-contrast: #081c15;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+    }
+    html[data-theme="dark"] {
+      --bg: #2a2f3e;
+      --surface: #121a2a;
+      --text: #e6edf7;
+      --muted: #9fb1c7;
+      --primary: #a7ba87; /* cyan */
+      --primary-contrast: #05222a;
+      --card: #0f172a;
+      --border: #1f2937;
+      --shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    /* Dark Mode Custom Styles */
+body.darkmd, html[data-theme="dark"] {
+  --bg: #130b0b;               /* main background */
+  --surface: #2a2f3e;          /* cards, navbar, modals */
+  --text: #e6edf7;             /* primary text */
+  --muted: #a0aec0;            /* secondary text */
+  --primary: #7eba7e;          /* buttons, accents */
+  --primary-contrast: #0f172a; /* text on primary buttons */
+  --card: #222831;             /* card backgrounds */
+  --border: #3a3f50;          /* border color */
+  --shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* Body & typography */
+body.darkmd {
+  background: var(--bg);
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+
+/* Navbar */
+body.darkmd .navbar {
+  background: var(--surface) !important;
+  box-shadow: var(--shadow);
+}
+body.darkmd .navbar .nav-link {
+  color: var(--text);
+}
+body.darkmd .navbar .nav-link.active,
+body.darkmd .navbar .nav-link:hover {
+  color: var(--primary);
+}
+
+/* Cards */
+body.darkmd .card, body.darkmd .recipe-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+body.darkmd .card:hover, body.darkmd .recipe-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.7);
+}
+
+/* Buttons */
+body.darkmd .btn-primary {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border-color: var(--primary);
+}
+body.darkmd .btn-outline-primary {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+body.darkmd .btn-outline-primary:hover {
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+
+/* Dark Mode Footer: Black Background & White Text */
+body.darkmd .site-footer,
+html[data-theme="dark"] .site-footer {
+  background-color: #0f0c14;  /* Black background */
+  color: #ffffff;             /* White text */
+  padding: 30px 20px;
+  border-top: 1px solid #333; /* Optional subtle border */
+  font-family: Arial, sans-serif;
+}
+
+/* Links */
+body.darkmd .site-footer a,
+html[data-theme="dark"] .site-footer a {
+  color: #ffffff;            /* White links */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+body.darkmd .site-footer a:hover,
+html[data-theme="dark"] .site-footer a:hover {
+  color: #f1c40f;            /* Yellow on hover */
+  text-decoration: underline;
+}
+
+/* Footer Headings */
+body.darkmd .site-footer h3,
+html[data-theme="dark"] .site-footer h3 {
+  color: #ffffff;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+/* Lists inside footer */
+body.darkmd .site-footer ul,
+html[data-theme="dark"] .site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+body.darkmd .site-footer ul li,
+html[data-theme="dark"] .site-footer ul li {
+  margin-bottom: 10px;
+}
+
+/* Optional small text or copyright */
+body.darkmd .site-footer .footer-bottom,
+html[data-theme="dark"] .site-footer .footer-bottom {
+  font-size: 12px;
+  color: #ccc;
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Headings & Text */
+body.darkmd h1, body.darkmd h2, body.darkmd h3, body.darkmd h4, body.darkmd h5, body.darkmd h6,
+body.darkmd p, body.darkmd li, body.darkmd span, body.darkmd a {
+  color: var(--text);
+}
+
+/* Inputs & Forms */
+body.darkmd .form-control,
+body.darkmd .form-select,
+body.darkmd .form-check-input {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+body.darkmd .form-control::placeholder {
+  color: var(--muted);
+}
+
+/* Modals */
+body.darkmd .modal-content {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Dark Mode Workout Card Gradients by Level */
+body.darkmd #workouts .workout-card[data-level="beginner"] .card,
+html[data-theme="dark"] #workouts .workout-card[data-level="beginner"] .card {
+  background: #2a2f3e; /* Dark green gradient */
+  color: #ffffff;
+}
+
+body.darkmd #workouts .workout-card[data-level="intermediate"] .card,
+html[data-theme="dark"] #workouts .workout-card[data-level="intermediate"] .card {
+ /* Dark orange/brown gradient */
+  background: #2a2f3e; 
+  color: #ffffff;
+}
+
+body.darkmd #workouts .workout-card[data-level="advanced"] .card,
+html[data-theme="dark"] #workouts .workout-card[data-level="advanced"] .card {
+  background: #2a2f3e; /* Dark grey gradient */
+  color: #ffffff;
+}
+
+/* Optional: Card text for better contrast */
+body.darkmd #workouts .workout-card .card p,
+html[data-theme="dark"] #workouts .workout-card .card p {
+  color: #dddddd;
+}
+
+
+    body { background: var(--bg); color: var(--text); scroll-behavior: smooth; }
+
+    /* Navbar */
+    .navbar { box-shadow: var(--shadow); background: var(--surface) !important; }
+    .navbar .nav-link { color: var(--text); font-weight: 500; }
+    .navbar .nav-link.active, .navbar .nav-link:hover { color: var(--primary); }
+    .brand-dot { color: var(--primary); }
+    .theme-toggle { border: 1px solid var(--border); background: var(--card); color: var(--text); }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(1200px 500px at 10% -10%, var(--primary)20%, transparent 40%),
+                  linear-gradient(180deg, var(--surface), var(--bg));
+      min-height: 90vh;
+      display: grid; place-items: center; padding-top: 76px;
+    }
+
+  .hero h1 {
+    font-weight: 700;
+    color: #222;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: #c4c4c4;
+  }
+  .badge-soft {
+    background: #eaf4ff;
+    color: #6b8050;
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+  .btn-lg {
+    padding: 0.7rem 1.4rem;
+    font-size: 1.05rem;
+    border-radius: 10px;
+  }
+  .card {
+    border: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    border-radius: 20px;
+  }
+  .ratio iframe {
+    border-radius: 16px;
+  }
+.avatar {
+  width: 60px;         /* size of the image */
+  height: 60px;
+  border-radius: 100%;  /* makes it circular */
+  object-fit: cover;   /* keeps aspect ratio, no stretching */
+  border: 3px solid #fff; /* optional white border */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15); /* soft shadow */
+}
+
+  .anchor-offset {
+    scroll-margin-top: 80px; /* ensures smooth scroll offset under navbar */
+  }
+    .badge-soft { background: rgba(16, 185, 129, 0.12); color: var(--primary); border: 1px solid rgba(16, 185, 129, 0.2); }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .section-title { font-weight: 800; letter-spacing: -0.02em; }
+    .section-sub { color: var(--muted); }
+
+    /* Workout Section */
+#workouts {
+  padding: 70px 0;
+  font-family: 'Poppins', sans-serif; /* modern clean font */
+}
+
+#workouts .section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+#workouts .section-sub {
+  font-size: 1rem;
+  color: #6c757d;
+}
+
+/* Workout Cards */
+#workouts .workout-card .card {
+  border: none;
+  border-radius: 18px;
+  padding: 20px;
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+#workouts .workout-card .card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Header */
+#workouts h5 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #222;
+}
+
+#workouts .badge {
+  font-size: 0.75rem;
+  padding: 6px 10px;
+  border-radius: 12px;
+}
+
+/* Background colors for levels */
+#workouts .workout-card[data-level="beginner"] .card {
+  background: linear-gradient(135deg, #ecf2eb, #e0efe2); /* green */
+}
+#workouts .workout-card[data-level="intermediate"] .card {
+  background: linear-gradient(135deg, #ecf2eb, #edfaef)/* orange/yellow */
+}
+#workouts .workout-card[data-level="advanced"] .card {
+  background: linear-gradient(135deg, #ecf2eb, #e6f3e8);
+}
+
+/* List Styling */
+#workouts ul {
+  padding-left: 1.2rem;
+}
+
+#workouts ul li {
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+}
+
+/* Button Styling */
+#workouts .btn {
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+#workouts .btn-outline-primary {
+  color: #0d0e0c;
+  border: 2px solid #88c3a6;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+#workouts .btn-outline-primary:hover {
+  background: #679759;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 86, 210, 0.4);
+}
+
+/* Filter Buttons */
+#workouts .filter .btn {
+  border-radius: 20px;
+  font-size: 0.85rem;
+  padding: 6px 16px;
+  background: #f1f3f5;
+  border: none;
+  color: #333;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+#workouts .filter .btn:hover {
+  background: #40a04e;
+  color: #fff;
+}
+
+#workouts .filter .btn.active {
+  background: #3ea34f;
+  color: #fff;
+}
+
+/* Dark Mode Section Title & Subtitle */
+body.darkmd #workouts .section-title,
+html[data-theme="dark"] #workouts .section-title {
+  color: #ffffff;
+}
+
+body.darkmd #workouts .section-sub,
+html[data-theme="dark"] #workouts .section-sub {
+  color: #cccccc;
+}
+
+/* Dark Mode Workout Cards */
+body.darkmd #workouts .workout-card .card,
+html[data-theme="dark"] #workouts .workout-card .card {
+  background: linear-gradient(135deg, #1a1a1a, #333333); /* dark grey gradient */
+  color: #ffffff;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+body.darkmd #workouts .workout-card .card:hover,
+html[data-theme="dark"] #workouts .workout-card .card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* Card Header */
+body.darkmd #workouts h5,
+html[data-theme="dark"] #workouts h5 {
+  color: #ffffff;
+}
+/* Dark Mode Workout Cards */
+body.darkmd #workoutGrid .workout-card .card,
+html[data-theme="dark"] #workoutGrid .workout-card .card {
+  background: linear-gradient(135deg, #1a1a1a, #333333); /* Dark card background */
+  color: #ffffff; /* Default text white */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Card Text Elements */
+body.darkmd #workoutGrid .workout-card h5,
+body.darkmd #workoutGrid .workout-card p,
+body.darkmd #workoutGrid .workout-card ul,
+body.darkmd #workoutGrid .workout-card li,
+html[data-theme="dark"] #workoutGrid .workout-card h5,
+html[data-theme="dark"] #workoutGrid .workout-card p,
+html[data-theme="dark"] #workoutGrid .workout-card ul,
+html[data-theme="dark"] #workoutGrid .workout-card li {
+  color: #ffffff;
+}
+
+/* Badges */
+body.darkmd #workoutGrid .badge,
+html[data-theme="dark"] #workoutGrid .badge {
+  background-color: #3ea34f; /* Light green */
+  color: #ffffff;
+}
+
+/* Buttons */
+body.darkmd #workoutGrid .btn-outline-primary,
+html[data-theme="dark"] #workoutGrid .btn-outline-primary {
+  background-color: #3ea34f; /* Light green */
+  color: #ffffff;
+  border: 2px solid #88c3a6;
+}
+
+body.darkmd #workoutGrid .btn-outline-primary:hover,
+html[data-theme="dark"] #workoutGrid .btn-outline-primary:hover {
+  background-color: #67b768;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 86, 210, 0.4);
+}
+
+/* Badge */
+body.darkmd #workouts .badge,
+html[data-theme="dark"] #workouts .badge {
+  background-color: #3ea34f; /* light green */
+  color: #ffffff;
+}
+
+/* Buttons */
+body.darkmd #workouts .btn-outline-primary,
+html[data-theme="dark"] #workouts .btn-outline-primary {
+  color: #ffffff;
+  border: 2px solid #88c3a6;
+  background: #3ea34f; /* light green */
+}
+
+body.darkmd #workouts .btn-outline-primary:hover,
+html[data-theme="dark"] #workouts .btn-outline-primary:hover {
+  background: #67b768;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 86, 210, 0.4);
+}
+
+/* Filter Buttons */
+body.darkmd #workouts .filter .btn,
+html[data-theme="dark"] #workouts .filter .btn {
+  background: #2a2a2a; /* dark background */
+  color: #a0dca0;      /* light green text */
+}
+
+body.darkmd #workouts .filter .btn:hover,
+html[data-theme="dark"] #workouts .filter .btn:hover {
+  background: #40a04e;
+  color: #fff;
+}
+
+body.darkmd #workouts .filter .btn.active,
+html[data-theme="dark"] #workouts .filter .btn.active {
+  background: #3ea34f;
+  color: #fff;
+}
+
+    .card {
+      border: none;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .btn-outline-primary {
+      border-radius: 30px;
+      padding: 6px 18px;
+    }
+
+    /* === Recipe Modal Card Styling === */
+    .recipe-card {
+      background: linear-gradient(190deg,#bfd2b9,#c5e4d3);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.2);
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .recipe-card:hover {
+      transform: scale(1.02);
+    }
+
+    .recipe-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .recipe-card-body {
+      padding: 15px;
+    }
+
+    .recipe-card-body h5 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 12px;
+    }
+
+    .recipe-meta {
+      font-size: 0.9rem;
+      color: #777;
+      margin-bottom: 15px;
+    }
+
+    .ingredients, .steps {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    .ingredients strong, .steps strong {
+      color: #27ae60;
+    }
+
+    .ingredients ul, .steps ol {
+      margin: 6px 0 0 18px;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    .modal-content {
+      border: none;
+      background: transparent;
+    }
+
+    /* Cross button white */
+    .btn-close {
+      filter: invert(1) grayscale(100%) brightness(200%);
+    }
+    /* Cards */
+    .card { background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .card h5 { color: var(--text); }
+
+    /* Pills / Filters */
+    .filter .btn { border: 1px solid var(--border); color: var(--text); }
+    .filter .btn.active { background: var(--primary); border-color: var(--primary); color: #001015; }
+
+    /* Lists */
+    .check-list li { margin-bottom: 8px; }
+    .check-list i { color: var(--primary); }
+
+    /* Forms */
+    .form-control, .form-select, .form-check-input { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .form-control::placeholder { color: var(--muted); }
+
+    /* CTA Buttons */
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #001015; }
+    .btn-outline-primary { border-color: var(--primary); color: var(--primary); }
+    .btn-outline-primary:hover { background: var(--primary); color: #001015; }
+
+    /* Utilities */
+    .rounded-2xl { border-radius: 1.25rem; }
+    .shadow-soft { box-shadow: var(--shadow); }
+
+    /* Success stories */
+    /* .avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); } */
+
+    /* Footer */
+    footer { background: var(--surface); border-top: 1px solid var(--border); }
+
+    /* Back-to-top */
+    #backToTop { position: fixed; right: 16px; bottom: 16px; z-index: 1040; display: none; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: all .6s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    /* Anchor offset for fixed navbar */
+    .anchor-offset { scroll-margin-top: 90px; }
+    /* Full-width footer */
+.site-footer {
+  background:  #f7f8f7;      /* black footer */
+  color: #0f0e0e;
+  width: 100%;
+  margin-top: auto;        /* pushes footer to bottom if content is short */
+}
+
+.site-footer .footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1200px;       /* centered content */
+  margin: 0 auto;
+  padding: 40px 20px;
+  flex-wrap: wrap;
+}
+
+.site-footer .footer-col h3 {
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  color:rgb(45, 109, 45);
+  font-weight: bold;
+}
+
+.site-footer .footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.site-footer .footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.site-footer .footer-col a {
+  color: #090707;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.site-footer .footer-col a:hover {
+  color: #06890f;
+}
+
+.site-footer .socials a {
+  display: inline-block;
+  margin-right: 10px;
+  color: #030202;
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+
+.site-footer .socials a:hover {
+  color: #7cbf6d;
+}
+
+.site-footer .footer-bottom {
+  text-align: center;
+  padding: 15px;
+  border-top: 1px solid #98e4a2;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+/* Dark Mode Hero Section Text */
+body.darkmd #home h1,
+body.darkmd #home p,
+html[data-theme="dark"] #home h1,
+html[data-theme="dark"] #home p {
+  color: #ffffff; /* White text in dark mode */
+}
+
+/* Optional: change badge color in dark mode */
+body.darkmd #home .badge,
+html[data-theme="dark"] #home .badge {
+  background-color: #3ea34f; /* light green */
+  color: #ffffff;
+}
+
+/* Optional: change buttons for dark mode */
+body.darkmd #home .btn-outline-primary,
+html[data-theme="dark"] #home .btn-outline-primary {
+  color: #ffffff;
+  border-color: #88c3a6;
+}
+
+body.darkmd #home .btn-outline-primary:hover,
+html[data-theme="dark"] #home .btn-outline-primary:hover {
+  background-color: #67b768;
+  color: #ffffff;
+}
+/* Dark Mode: Tools / Calculators Section */
+body.darkmd #tools,
+html[data-theme="dark"] #tools {
+  background-color: #0d0d0d; /* Optional: dark background for contrast */
+  color: #ffffff;             /* Default text white */
+}
+
+/* Headings, labels, results, badges in dark mode */
+body.darkmd #tools h2,
+body.darkmd #tools h5,
+body.darkmd #tools p,
+body.darkmd #tools .section-sub,
+body.darkmd #tools .small,
+body.darkmd #tools #bmiResult,
+body.darkmd #tools #bmiLabel,
+body.darkmd #tools #calResult,
+body.darkmd #tools #calCut,
+html[data-theme="dark"] #tools h2,
+html[data-theme="dark"] #tools h5,
+html[data-theme="dark"] #tools p,
+html[data-theme="dark"] #tools .section-sub,
+html[data-theme="dark"] #tools .small,
+html[data-theme="dark"] #tools #bmiResult,
+html[data-theme="dark"] #tools #bmiLabel,
+html[data-theme="dark"] #tools #calResult,
+html[data-theme="dark"] #tools #calCut {
+  color: #ffffff;
+}
+/* Dark Mode: Tools / Calculators Section Labels */
+body.darkmd #tools label,
+html[data-theme="dark"] #tools label {
+  color: #ffffff;  /* Make all labels white */
+}
+
+/* Card background dark mode */
+body.darkmd #tools .card,
+html[data-theme="dark"] #tools .card {
+  background: #1a1a1a; /* dark card background */
+  border: 1px solid #333; /* subtle border */
+}
+
+/* Input fields & selects dark mode */
+body.darkmd #tools input,
+body.darkmd #tools select,
+html[data-theme="dark"] #tools input,
+html[data-theme="dark"] #tools select {
+  background-color: #2a2a2a;
+  color: #ffffff;
+  border: 1px solid #555;
+}
+
+/* Buttons dark mode */
+body.darkmd #tools .btn,
+html[data-theme="dark"] #tools .btn {
+  background-color: #3ea34f; /* light green */
+  color: #ffffff;
+  border: none;
+}
+
+body.darkmd #tools .btn:hover,
+html[data-theme="dark"] #tools .btn:hover {
+  background-color: #67b768;
+  color: #ffffff;
+}
+/* Dark Mode: Contact Section */
+body.darkmd #contact,
+html[data-theme="dark"] #contact {
+  background-color: #0a0a0a; /* optional dark background for the section */
+  color: #ffffff;            /* all text white */
+}
+
+body.darkmd #contact label,
+html[data-theme="dark"] #contact label {
+  color: #ffffff; /* labels white */
+}
+
+body.darkmd #contact .form-control,
+body.darkmd #contact textarea,
+html[data-theme="dark"] #contact .form-control,
+html[data-theme="dark"] #contact textarea {
+  background-color: #1a1a1a; /* input fields dark background */
+  color: #ffffff;            /* input text white */
+  border: 1px solid #333;    /* optional subtle border */
+}
+
+body.darkmd #contact .btn-outline-primary,
+html[data-theme="dark"] #contact .btn-outline-primary {
+  color: #88c3a6; /* light green button text */
+  border-color: #88c3a6;
+}
+
+body.darkmd #contact .btn-outline-primary:hover,
+html[data-theme="dark"] #contact .btn-outline-primary:hover {
+  background-color: #679759;
+  color: #ffffff;
+}
+
+/* 🌙 Dark Mode using body.darkmd (all text white) */
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav id="navbar" class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">Fit<span class="brand-dot">•</span>Life</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          
+          <li class="nav-item"><a class="nav-link" href="#workouts">Workouts</a></li>
+          <li class="nav-item"><a class="nav-link" href="#nutrition">Nutrition</a></li>
+          <li class="nav-item"><a class="nav-link" href="#videos">Videos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tools">Tools</a></li>
+          
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <button id="themeToggle" class="btn theme-toggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+          <a href="#newsletter" class="btn btn-primary">Subscribe</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+<!-- Hero -->
+<header id="home" class="hero anchor-offset">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <span class="badge badge-soft rounded-pill px-3 py-2 mb-3">Daily Fitness • Mindful Living</span>
+        <h1 class="display-5 fw-bold mb-3">Build healthy habits that actually stick.</h1>
+        <p class="lead text-secondary">Simple workouts, practical nutrition, and honest motivation — crafted for busy students & professionals.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#workouts" class="btn btn-primary btn-lg">Start Workout</a>
+          <a href="#nutrition" class="btn btn-outline-primary btn-lg">See Meal Plans</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card p-4">
+          <div class="ratio ratio-16x9 overflow-hidden">
+            <iframe src="https://www.youtube.com/embed/qFedCPb6G2k"
+              title="Full Body Beginner Workout"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+         
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+  <!-- Workouts -->
+  <section id="workouts" class="anchor-offset reveal">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-3">
+        <div>
+          <h2 class="section-title mb-1">Workout Plans</h2>
+          <p class="section-sub mb-0">Choose your level and focus area</p>
+        </div>
+        <div class="filter btn-group" role="group" aria-label="Workout filters">
+          <button class="btn btn-sm active" data-filter="all">All</button>
+          <button class="btn btn-sm" data-filter="beginner">Beginner</button>
+          <button class="btn btn-sm" data-filter="intermediate">Intermediate</button>
+          <button class="btn btn-sm" data-filter="advanced">Advanced</button>
+        </div>
+      </div>
+
+      <div class="row g-4" id="workoutGrid">
+        <!-- Card 1 -->
+        <div class="col-md-6 col-lg-4 workout-card" data-level="beginner">
+          <div class="card h-100 p-3 rounded-2xl">
+            <div class="d-flex align-items-center justify-content-between">
+              <h5 class="mb-1">Full Body (No Equipment)</h5>
+              <span class="badge text-bg-success">Beginner</span>
+            </div>
+            <p class="text-secondary mb-2">15–20 mins • 3x/week</p>
+            <ul class="small text-secondary mb-3">
+              <li>Jumping jacks – 45s</li>
+              <li>High knees – 45s</li>
+              <li>Elbow plank – 45s</li>
+            </ul>
+            <a href="#videos" class="btn btn-outline-primary w-100">Follow Video</a>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-md-6 col-lg-4 workout-card" data-level="intermediate">
+          <div class="card h-100 p-3 rounded-2xl">
+            <div class="d-flex align-items-center justify-content-between">
+              <h5 class="mb-1">Fat Burn Circuit</h5>
+              <span class="badge text-bg-warning">Intermediate</span>
+            </div>
+            <p class="text-secondary mb-2">25–30 mins • 4x/week</p>
+            <ul class="small text-secondary mb-3">
+              <li>Mountain climbers – 45s</li>
+              <li>Russian twists – 45s</li>
+              <li>Bicycle crunches – 45s</li>
+            </ul>
+            <a href="#videos" class="btn btn-outline-primary w-100">Follow Video</a>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="col-md-6 col-lg-4 workout-card" data-level="advanced">
+          <div class="card h-100 p-3 rounded-2xl">
+            <div class="d-flex align-items-center justify-content-between">
+              <h5 class="mb-1">Strength Builder</h5>
+              <span class="badge text-bg-danger">Advanced</span>
+            </div>
+            <p class="text-secondary mb-2">35–45 mins • 5x/week</p>
+            <ul class="small text-secondary mb-3">
+              <li>Burpees – 45s</li>
+              <li>Plank variations – 45s</li>
+              <li>Leg tuck‑ins – 45s</li>
+            </ul>
+            <a href="#videos" class="btn btn-outline-primary w-100">Follow Video</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nutrition" class="py-5">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col-lg-8">
+          <h2 class="section-title mb-1">Diet & Nutrition</h2>
+          <p class="section-sub mb-0">Weekly meal plans and quick healthy recipes</p>
+        </div>
+        <!-- <div class="col-lg-4 text-lg-end">
+          <a href="#" class="btn btn-primary"><i class="fa-solid fa-book me-2"></i>Download 7-Day Plan (PDF)</a>
+        </div> -->
+      </div>
+
+      <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 rounded-4 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=1200&auto=format&fit=crop" class="card-img-top" alt="Protein salad" />
+            <div class="card-body">
+              <h5 class="card-title">High-Protein Chickpea Salad</h5>
+              <p class="card-text text-secondary">20 mins • 420 kcal • Budget-friendly</p>
+              <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#recipeModal1">Read Recipe</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 rounded-4 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop" class="card-img-top" alt="Oats" />
+            <div class="card-body">
+              <h5 class="card-title">Overnight Oats 3 Ways</h5>
+              <p class="card-text text-secondary">10 mins • 300 kcal • Meal prep</p>
+              <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#recipeModal2">Read Recipe</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 rounded-4 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1200&auto=format&fit=crop" class="card-img-top" alt="Smoothie" />
+            <div class="card-body">
+              <h5 class="card-title">Green Smoothie for Energy</h5>
+              <p class="card-text text-secondary">5 mins • 250 kcal • Vitamin-rich</p>
+              <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#recipeModal3">Read Recipe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Recipe Modal 1 -->
+<div class="modal fade" id="recipeModal1" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="recipe-card">
+
+        <!-- Close button -->
+        <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                data-bs-dismiss="modal" aria-label="Close"></button>
+
+        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=1200&auto=format&fit=crop" alt="Chickpea Salad">
+        <div class="recipe-card-body">
+          <h5>High-Protein Chickpea Salad</h5>
+          <p class="recipe-meta">⏱️ 20 mins • 🔥 420 kcal • 💰 Budget-friendly</p>
+          <div class="ingredients">
+            <strong>Ingredients:</strong>
+            <ul>
+              <li>1 can chickpeas</li>
+              <li>1 cucumber, diced</li>
+              <li>Cherry tomatoes</li>
+              <li>Olive oil, lemon juice, salt, pepper</li>
+            </ul>
+          </div>
+          <div class="steps">
+            <strong>Steps:</strong>
+            <ol>
+              <li>Rinse chickpeas & veggies.</li>
+              <li>Mix with dressing.</li>
+              <li>Chill & serve!</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recipe Modal 2 -->
+<div class="modal fade" id="recipeModal2" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="recipe-card">
+
+        <!-- Close button -->
+        <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                data-bs-dismiss="modal" aria-label="Close"></button>
+
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop" alt="Overnight Oats">
+        <div class="recipe-card-body">
+          <h5>Overnight Oats 3 Ways</h5>
+          <p class="recipe-meta">⏱️ 10 mins • 🔥 300 kcal • 🍴 Meal prep</p>
+          <div class="ingredients">
+            <strong>Ingredients:</strong>
+            <ul>
+              <li>1/2 cup oats</li>
+              <li>1 cup milk or yogurt</li>
+              <li>Chia seeds, honey, fruits</li>
+            </ul>
+          </div>
+          <div class="steps">
+            <strong>Steps:</strong>
+            <ol>
+              <li>Mix oats, chia & milk.</li>
+              <li>Refrigerate overnight.</li>
+              <li>Top with fruits & enjoy.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recipe Modal 3 -->
+<div class="modal fade" id="recipeModal3" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="recipe-card">
+
+        <!-- Close button -->
+        <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                data-bs-dismiss="modal" aria-label="Close"></button>
+
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1200&auto=format&fit=crop" alt="Green Smoothie">
+        <div class="recipe-card-body">
+          <h5>Green Smoothie for Energy</h5>
+          <p class="recipe-meta">⏱️ 5 mins • 🔥 250 kcal • 🌿 Vitamin-rich</p>
+          <div class="ingredients">
+            <strong>Ingredients:</strong>
+            <ul>
+              <li>1 banana</li>
+              <li>1 cup spinach</li>
+              <li>1/2 cup yogurt</li>
+              <li>Honey, ice cubes</li>
+            </ul>
+          </div>
+          <div class="steps">
+            <strong>Steps:</strong>
+            <ol>
+              <li>Add all ingredients to blender.</li>
+              <li>Blend until smooth.</li>
+              <li>Serve chilled.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Videos -->
+  <section id="videos" class="anchor-offset reveal">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-3">
+        <div>
+          <h2 class="section-title mb-1">Video Tutorials</h2>
+          <p class="section-sub mb-0">Follow along with quick guided sessions</p>
+        </div>
+        <div>
+          <span class="badge rounded-pill text-bg-secondary">YouTube Embeds</span>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card p-3 rounded-2xl">
+            <div class="ratio ratio-16x9 rounded-2 overflow-hidden">
+              <iframe src="https://www.youtube.com/embed/50kH47ZztHs" title="Yoga for Flexibility" allowfullscreen></iframe>
+            </div>
+            <h5 class="mt-3">Yoga for Flexibility</h5>
+          </div>
+        </div>
+       
+    
+        <div class="col-md-6">
+          <div class="card p-3 rounded-2xl">
+            <div class="ratio ratio-16x9 rounded-2 overflow-hidden">
+              <iframe src=" https://www.youtube.com/embed/cbKkB3POqaY" title="Yoga for Flexibility" allowfullscreen></iframe>
+            </div>
+            <h5 class="mt-3">Yoga for Flexibility</h5>
+          </div>
+        </div>
+  </section>
+
+  <!-- Tools / Calculators -->
+  <section id="tools" class="anchor-offset reveal">
+    <div class="container">
+      <h2 class="section-title mb-1">Health Tools</h2>
+      <p class="section-sub mb-4">Quick calculators to personalize your plan</p>
+      <div class="row g-4">
+        <!-- BMI Calculator -->
+        <div class="col-md-6">
+          <div class="card p-4 rounded-2xl h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h5 class="mb-0"><i class="fa-solid fa-scale-balanced me-2"></i>BMI Calculator</h5>
+              <span class="text-secondary small">Metric</span>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label">Height (cm)</label>
+                <input id="bmiHeight" type="number" class="form-control" placeholder="e.g., 165" />
+              </div>
+              <div class="col-6">
+                <label class="form-label">Weight (kg)</label>
+                <input id="bmiWeight" type="number" class="form-control" placeholder="e.g., 60" />
+              </div>
+            </div>
+            <button id="bmiBtn" class="btn btn-primary mt-3">Calculate BMI</button>
+            <div class="mt-3">
+              <div class="small text-secondary">Your BMI</div>
+              <div id="bmiResult" class="fs-4 fw-bold">—</div>
+              <div id="bmiLabel" class="small"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Calorie Estimator (Mifflin-St Jeor) -->
+        <div class="col-md-6">
+          <div class="card p-4 rounded-2xl h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h5 class="mb-0"><i class="fa-solid fa-fire-flame-curved me-2"></i>Daily Calories</h5>
+              <span class="text-secondary small">Estimate</span>
+            </div>
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <label class="form-label">Age</label>
+                <input id="calAge" type="number" class="form-control" placeholder="e.g., 21" />
+              </div>
+              <div class="col-6">
+                <label class="form-label">Gender</label>
+                <select id="calGender" class="form-select">
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                </select>
+              </div>
+            </div>
+            <div class="row g-2 mb-2">
+              <div class="col-4">
+                <label class="form-label">Height (cm)</label>
+                <input id="calHeight" type="number" class="form-control" />
+              </div>
+              <div class="col-4">
+                <label class="form-label">Weight (kg)</label>
+                <input id="calWeight" type="number" class="form-control" />
+              </div>
+              <div class="col-4">
+                <label class="form-label">Activity</label>
+                <select id="calActivity" class="form-select">
+                  <option value="1.2">Sedentary</option>
+                  <option value="1.375">Light</option>
+                  <option value="1.55">Moderate</option>
+                  <option value="1.725">Active</option>
+                  <option value="1.9">Very Active</option>
+                </select>
+              </div>
+            </div>
+            <button id="calBtn" class="btn btn-primary">Estimate</button>
+            <div class="mt-3">
+              <div class="small text-secondary">Maintenance Calories</div>
+              <div id="calResult" class="fs-4 fw-bold">—</div>
+              <div class="small">Weight loss target (~‑500 kcal): <span id="calCut">—</span></div>
+            </div>
+          </div>
+        </div>
+       
+  </section>
+
+  
+
+  
+
+  <!-- Newsletter -->
+  <section id="newsletter" class="anchor-offset reveal">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="section-title mb-1">Weekly Newsletter</h2>
+          <p class="section-sub">1 email. Best workouts, recipes, and study‑friendly routines.</p>
+        </div>
+        <div class="col-lg-6">
+          <form class="card p-3 rounded-2xl" id="newsletterForm">
+            <div class="row g-2 align-items-center">
+              <div class="col-sm-7">
+                <input type="email" class="form-control" id="newsEmail" placeholder="Enter your email" required />
+              </div>
+              <div class="col-sm-5 d-grid">
+                <button class="btn btn-primary" type="submit">Subscribe</button>
+              </div>
+            </div>
+            <div class="form-text mt-2">No spam. Unsubscribe anytime.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="anchor-offset reveal">
+    <div class="container">
+      <h2 class="section-title mb-1">Contact</h2>
+      <p class="section-sub mb-4">Got a question or collaboration idea? Send a message.</p>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <form class="card p-4 rounded-2xl" id="contactForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" rows="4" required></textarea>
+              </div>
+              <div class="col-12 d-grid d-sm-flex gap-2">
+                <button class="btn btn-primary" type="submit">Send</button>
+                <button class="btn btn-outline-primary" type="reset">Reset</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="col-lg-6">
+          <div class="card p-4 rounded-2xl h-100">
+            <h5>Follow</h5>
+            <div class="d-flex gap-2 mb-3">
+              <a class="btn btn-outline-primary" href="#"><i class="fa-brands fa-instagram me-2"></i>Instagram</a>
+              <a class="btn btn-outline-primary" href="#"><i class="fa-brands fa-youtube me-2"></i>YouTube</a>
+              <a class="btn btn-outline-primary" href="#"><i class="fa-brands fa-tiktok me-2"></i>TikTok</a>
+            </div>
+            <h5 class="mt-3">Location</h5>
+            <p class="text-secondary mb-0">Lahore, Pakistan • Remote</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-col">
+      <h3>FitLife</h3>
+      <p>Your journey to a healthier lifestyle begins here.</p>
+      <p>Stay motivated. Stay consistent. Stay strong.</p>
+      <!-- <p>Helping students & professionals stay fit with quick workouts, mindful eating, and lifestyle tips.</p> -->
+    </div>
+
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#workouts">Workouts</a></li>
+       
+      
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Follow Us</h3>
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 FitLife. All rights reserved.
+  </div>
+</footer>
+
+  <!-- Back to top button -->
+  <button id="backToTop" class="btn btn-primary rounded-circle p-3" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Theme toggle with localStorage
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const storedTheme = localStorage.getItem('theme');
+    if (storedTheme) html.setAttribute('data-theme', storedTheme);
+    themeToggle.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      themeToggle.innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+    });
+    // Set initial icon
+    themeToggle.innerHTML = (html.getAttribute('data-theme') === 'dark') ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+
+    // Navbar link active on scroll (ScrollSpy like)
+    const sections = document.querySelectorAll('section[id], header[id]');
+    const navLinks = document.querySelectorAll('.navbar .nav-link');
+    const makeActive = () => {
+      let index = sections.length;
+      while(--index && window.scrollY + 120 < sections[index].offsetTop) {}
+      navLinks.forEach(l => l.classList.remove('active'));
+      const id = sections[index].getAttribute('id');
+      const active = document.querySelector('.navbar .nav-link[href="#' + id + '"]');
+      if (active) active.classList.add('active');
+    };
+    makeActive();
+    window.addEventListener('scroll', makeActive);
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const reveal = () => {
+      revealEls.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 80) el.classList.add('show');
+      });
+    };
+    reveal();
+    window.addEventListener('scroll', reveal);
+
+    // Back to top visibility
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      backBtn.style.display = window.scrollY > 600 ? 'block' : 'none';
+    });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Workout filter
+    const filterBtns = document.querySelectorAll('.filter .btn');
+    const workoutCards = document.querySelectorAll('.workout-card');
+    filterBtns.forEach(btn => btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const key = btn.dataset.filter;
+      workoutCards.forEach(card => {
+        card.style.display = (key === 'all' || card.dataset.level === key) ? '' : 'none';
+      });
+    }));
+
+    // BMI
+    const bmi = (h, w) => w / Math.pow(h/100, 2);
+    document.getElementById('bmiBtn').addEventListener('click', () => {
+      const h = parseFloat(document.getElementById('bmiHeight').value);
+      const w = parseFloat(document.getElementById('bmiWeight').value);
+      if (!h || !w) return;
+      const val = bmi(h, w);
+      let label = '';
+      if (val < 18.5) label = 'Underweight';
+      else if (val < 25) label = 'Normal';
+      else if (val < 30) label = 'Overweight';
+      else label = 'Obese';
+      document.getElementById('bmiResult').textContent = val.toFixed(1);
+      document.getElementById('bmiLabel').textContent = label;
+    });
+
+    // Calories – Mifflin St Jeor
+    document.getElementById('calBtn').addEventListener('click', () => {
+      const age = parseFloat(document.getElementById('calAge').value);
+      const gender = document.getElementById('calGender').value;
+      const height = parseFloat(document.getElementById('calHeight').value);
+      const weight = parseFloat(document.getElementById('calWeight').value);
+      const activity = parseFloat(document.getElementById('calActivity').value);
+      if (!age || !height || !weight) return;
+      let bmr = 10*weight + 6.25*height - 5*age + (gender === 'male' ? 5 : -161);
+      const maintenance = Math.round(bmr * activity);
+      document.getElementById('calResult').textContent = maintenance + ' kcal';
+      document.getElementById('calCut').textContent = (maintenance - 500) + ' kcal';
+    });
+
+    // Water intake
+    document.getElementById('waterBtn').addEventListener('click', () => {
+      const w = parseFloat(document.getElementById('waterWeight').value);
+      if (!w) return;
+      const ml = Math.round(w * 35);
+      const liters = (ml / 1000).toFixed(2);
+      document.getElementById('waterResult').textContent = liters + ' L/day';
+    });
+
+    // Newsletter
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsEmail').value;
+      alert('Thanks for subscribing! A confirmation email was sent to: ' + email);
+      e.target.reset();
+    });
+
+    // Contact
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thanks! Your message has been sent.');
+      e.target.reset();
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
